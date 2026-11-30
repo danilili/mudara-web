@@ -1,7 +1,7 @@
 // Datos editables de Mudara. Cambia un valor, guarda y el sitio se actualiza.
 // Lo marcado [PENDIENTE] se confirma con Alex: nunca pongas datos inventados.
 window.MUDARA_CONFIG = {
-  whatsapp: "",                 // 10 dígitos, sin +52. Ej: "3312345678"  [PENDIENTE]
+  whatsapp: "3312999320",       // 10 dígitos, sin +52
   correo: "",                   // ej: "contacto@mudara.com.mx"           [PENDIENTE]
   horario: "",                  // ej: "Lunes a sábado, 8:00 a 19:00"     [PENDIENTE]
   tiempoRespuesta: "",          // ej: "15 minutos"                       [PENDIENTE]
@@ -21,7 +21,7 @@ window.MUDARA_CONFIG = {
 
   // true: muestra el aviso de revisión y los datos pendientes como placeholder.
   // false (al lanzar): oculta lo que siga vacío, reseñas incluidas.
-  modoRevision: true,
+  modoRevision: false,
 
   // false: el cliente no ve precios en el sitio; solo los recibe de Mudara por WhatsApp.
   mostrarEstimacionAlCliente: true,
@@ -51,7 +51,7 @@ window.MUDARA_CONFIG = {
       "casa-extendida": [2.5, 3]
     },
     horasIncluidas: 4,          // sin embalado; dato de Alex: 3 a 4 horas
-    precioHoraExtra: null,      // [PENDIENTE] Alex
+    precioHoraExtra: null,      // sin precio: el sitio dice que el tiempo extra se cotiza aparte
     precioEmbalado: null,       // dato de Alex: tiene costo extra, pero el cotizador no lo calcula; se cotiza aparte
     elevadorEvitaCargo: true,   // [SUPUESTO] con elevador no se cobran los pisos
     maxCamionetas: 3,

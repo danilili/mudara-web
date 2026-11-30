@@ -196,8 +196,8 @@
 
   // Textos de tiempo y embalado. El embalado no se calcula aquí: se cotiza aparte.
   function textoTiempo() {
-    var extra = T.precioHoraExtra ? pesos(T.precioHoraExtra) + " por hora" : "[precio por definir]";
-    return "Incluye hasta " + T.horasIncluidas + " horas de servicio. Cada hora extra: " + extra + ".";
+    if (!T.precioHoraExtra) return "Incluye hasta " + T.horasIncluidas + " horas de servicio; el tiempo extra se cotiza aparte.";
+    return "Incluye hasta " + T.horasIncluidas + " horas de servicio. Cada hora extra: " + pesos(T.precioHoraExtra) + " por hora.";
   }
 
   function textoEmbalado() {

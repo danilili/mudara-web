@@ -17,7 +17,8 @@
   // Datos de config en el HTML ------------------------------------------------
   var formatos = {
     mudanzasRealizadas: function (v) { return v + "+"; },
-    anticipoPorcentaje: function (v) { return v + "%"; }
+    anticipoPorcentaje: function (v) { return v + "%"; },
+    whatsapp: function (v) { return String(v).replace(/^(\d{2})(\d{4})(\d{4})$/, "$1 $2 $3"); }
   };
 
   document.querySelectorAll("[data-config]").forEach(function (el) {
@@ -34,7 +35,8 @@
     var oculto = el.closest("[data-config-hide-if-empty][hidden]");
     if (oculto) oculto.hidden = false;
     if (el.tagName === "A" && clave === "correo") el.href = "mailto:" + valor;
-    if (el.tagName === "A" && clave === "whatsapp") el.href = urlWhatsApp(cfg.mensajeWhatsApp || "");
+    // Enlace de contacto general: abre el chat sin mensaje prellenado.
+    if (el.tagName === "A" && clave === "whatsapp") el.href = "https://wa.me/52" + valor;
   });
 
   // Ciudades frecuentes --------------------------------------------------------
@@ -47,6 +49,7 @@
         li.textContent = ciudad;
         ciudades.appendChild(li);
       });
+      ciudades.hidden = false;
     } else if (!revision) {
       ciudades.hidden = true;
     }
@@ -98,6 +101,7 @@
 
   // Modo revisión ---------------------------------------------------------------
   if (revision) {
+    document.querySelectorAll("[data-solo-revision]").forEach(function (el) { el.hidden = false; });
     // Preguntas abiertas para que Alex vea las respuestas pendientes sin abrir una por una.
     document.querySelectorAll(".preguntas-lista details").forEach(function (d) { d.open = true; });
   } else {
@@ -186,10 +190,14 @@
 
   // Formulario ----------------------------------------------------------------------
   // Punto único de envío: para agregar otro destino (ej. registro de leads) se toca solo aquí.
+  // Segundos desde que abrió la página: el servidor descarta envíos hechos en menos de 5 s (bots).
+  var abiertaEn = Date.now();
+
   function enviarCotizacion(datos) {
     if (!cfg.formularioEndpoint) return Promise.reject(new Error("sin-endpoint"));
     var cuerpo = new URLSearchParams(datos);
     cuerpo.append("_subject", "Nueva solicitud de cotización · Mudara");
+    cuerpo.append("_t", String(Math.round((Date.now() - abiertaEn) / 1000)));
     var control = new AbortController();
     var limite = setTimeout(function () { control.abort(); }, 15000);
     return fetch(cfg.formularioEndpoint, {

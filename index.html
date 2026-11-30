@@ -7,7 +7,6 @@
 <title>Mudara | Mudanzas en Jalisco</title>
 <meta name="description" content="Mudanzas de departamentos, casas y oficinas con cobertura en todo Jalisco, embalado y personal calificado. Cotiza en línea y recibe tu estimación al momento.">
 <!-- Versión de revisión: quitar esta línea al lanzar (ver README) -->
-<meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Mudara">
@@ -20,13 +19,13 @@
 <meta name="twitter:title" content="Mudara | Mudanzas en Jalisco">
 <meta name="twitter:description" content="Tranquilidad y confianza en tu mudanza. Cotiza en línea y recibe tu estimación al momento.">
 <meta name="twitter:image" content="https://mudara.com.mx/assets/img/og.jpg">
-<link rel="stylesheet" href="assets/css/tokens.css?v=14">
-<link rel="stylesheet" href="assets/css/main.css?v=14">
+<link rel="stylesheet" href="assets/css/tokens.css?v=15">
+<link rel="stylesheet" href="assets/css/main.css?v=15">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<div class="aviso-revision" data-solo-revision>Versión de revisión. Lo marcado con línea punteada está pendiente de confirmar.</div>
+<div class="aviso-revision" data-solo-revision hidden>Versión de revisión. Lo marcado con línea punteada está pendiente de confirmar.</div>
 
 <header class="encabezado">
   <div class="contenedor">
@@ -68,7 +67,7 @@
       <div class="acciones">
         <a class="boton boton-relleno boton-grande" href="#cotizar">Cotizar mi mudanza</a>
       </div>
-      <p class="microcopy">Estimación al momento, sin compromiso · Un ejecutivo te contacta en <span class="pendiente" data-config="tiempoRespuesta">[X] minutos</span></p>
+      <p class="microcopy">Estimación al momento, sin compromiso<span data-config-hide-if-empty hidden> · Un ejecutivo te contacta en <span data-config="tiempoRespuesta"></span></span></p>
     </div>
     <div class="foto foto-alta foto-real portada-media">
       <video class="foto-medio" autoplay muted loop playsinline preload="metadata" width="640" height="800"
@@ -246,16 +245,12 @@
     <div class="cobertura-texto">
       <h2>Dónde trabajamos</h2>
       <p class="intro">Trabajamos en el Área Metropolitana de Guadalajara y tenemos cobertura en todo Jalisco, de ciudad a ciudad o dentro de la misma colonia.</p>
-      <ul class="lista-ciudades" data-ciudades>
-        <li><span class="pendiente">[Ciudad o región frecuente 1]</span></li>
-        <li><span class="pendiente">[Ciudad o región frecuente 2]</span></li>
-        <li><span class="pendiente">[Ciudad o región frecuente 3]</span></li>
-      </ul>
+      <ul class="lista-ciudades" data-ciudades hidden></ul>
       <p>También ofrecemos mudanzas foráneas: <a href="#cotizar">cotiza con nosotros</a>.</p>
     </div>
-    <div class="foto foto-patron" role="img" aria-label="Espacio para mapa estático de Jalisco">
+    <div class="foto foto-patron" aria-hidden="true">
       <span class="arte arte-isotipo" aria-hidden="true"></span>
-      <span class="foto-nota" data-solo-revision>Mapa de Jalisco (imagen estática)</span>
+      <span class="foto-nota" data-solo-revision hidden>Mapa de Jalisco (imagen estática)</span>
     </div>
   </div>
 </section>
@@ -294,8 +289,8 @@
       <h2>Cotiza tu mudanza</h2>
       <p class="intro">Cuéntanos qué vas a mover, de dónde a dónde y cuándo. Te damos una estimación al momento y un ejecutivo te contacta para darte la cotización precisa.</p>
       <div class="cotizar-datos">
-        <span>Correo: <span class="pendiente" data-config="correo">[CORREO]</span></span>
-        <span>Horario: <span class="pendiente" data-config="horario">[HORARIO]</span></span>
+        <span data-config-hide-if-empty hidden>Correo: <span data-config="correo"></span></span>
+        <span data-config-hide-if-empty hidden>Horario: <span data-config="horario"></span></span>
       </div>
     </div>
 
@@ -483,7 +478,7 @@
       <span class="texto-secundario">Cobertura en todo Jalisco</span>
     </div>
     <div class="pie-columna">
-      <span>Correo: <a class="pendiente" href="#cotizar" data-config="correo">[CORREO]</a></span>
+      <span data-config-hide-if-empty hidden>Correo: <a href="#cotizar" data-config="correo"></a></span>
       <span>Instagram y Facebook: @mudara_mx</span>
     </div>
     <div class="pie-columna">
@@ -498,8 +493,8 @@
   <a class="boton boton-relleno" href="#cotizar">Cotizar mi mudanza</a>
 </div>
 
-<script src="assets/js/config.js?v=14"></script>
-<script src="assets/js/main.js?v=14"></script>
-<script src="assets/js/cotizador.js?v=14"></script>
+<script src="assets/js/config.js?v=15"></script>
+<script src="assets/js/main.js?v=15"></script>
+<script src="assets/js/cotizador.js?v=15"></script>
 </body>
 </html>

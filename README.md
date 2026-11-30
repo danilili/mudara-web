@@ -70,13 +70,13 @@ Cada commit en `main` se publica automáticamente en GitHub Pages.
 
 ## Lista para lanzar
 
-- [ ] Quitar `<meta name="robots" content="noindex, nofollow">` de `index.html`, `aviso-de-privacidad.html` y `terminos.html`
-- [ ] Poner `modoRevision: false` y llenar `config.js`, incluido `urlSitio`
+- [x] Quitar `<meta name="robots" content="noindex, nofollow">` de `index.html`, `aviso-de-privacidad.html` y `terminos.html`
+- [x] Poner `modoRevision: false` y llenar `config.js`, incluido `urlSitio` (faltan correo, horario, tiempo de respuesta y ciudades: mientras estén vacíos no se muestran)
 - [x] Conectar `formularioEndpoint` y probar que llegue el correo
-- [ ] Reemplazar todo lo que tenga `class="pendiente"` en los HTML
+- [x] Reemplazar todo lo que tenga `class="pendiente"` en los HTML (en términos se quitaron los temas sin definir: cancelación, seguro, plazo de daños, razón social)
 - [ ] Publicar el texto del aviso de privacidad, mencionando el servicio que procesa el formulario
 - [x] Crear el archivo `CNAME` con el dominio y configurar el DNS (hecho: el sitio vive en https://mudara.com.mx)
-- [ ] Llenar `sitemap.xml` y agregar `Sitemap:` en `robots.txt`
+- [x] Llenar `sitemap.xml` y agregar `Sitemap:` en `robots.txt`
 - [x] Cambiar las URL de `og:image` y `twitter:image` en `index.html` al dominio final
 - [ ] Reemplazar `assets/img/og.jpg`, logo, fotos y mapa de Jalisco
 - [ ] Correr Lighthouse móvil sin `noindex` (objetivo: 90 o más en las cuatro categorías)
