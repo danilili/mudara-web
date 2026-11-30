@@ -207,7 +207,37 @@ input, select, textarea, button { font: inherit; }
   position: fixed; inset: auto 0 0 0; z-index: 40; display: grid; grid-template-columns: 1fr; gap: 8px;
   padding: 12px var(--margen-lateral); background: var(--color-fondo); border-top: 1px solid var(--color-borde);
 }
-.whatsapp-flotante { display: none; }
+/* Botón flotante de WhatsApp: en celular va arriba de la barra de "Cotizar" */
+.whatsapp-flotante {
+  position: fixed; right: var(--margen-lateral); bottom: calc(var(--alto-barra-movil) + 12px); z-index: 41;
+  display: flex; align-items: center; justify-content: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--color-acento); color: var(--color-texto-sobre-acento);
+  box-shadow: 0 4px 16px var(--color-sombra); transition: background-color .15s, transform .15s;
+}
+.whatsapp-flotante:hover { background: var(--color-acento-hover); transform: translateY(-2px); }
+.whatsapp-flotante:focus-visible { outline: 3px solid var(--marca-gris); outline-offset: 3px; }
+
+/* Mapa de la ZMG */
+.mapa-zmg { margin: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: var(--radio-grande); background: var(--color-fondo); border: 1px solid var(--color-borde); }
+.mapa-svg { display: block; width: 100%; height: auto; }
+.mapa-mun { fill: var(--marca-arena); stroke: var(--marca-gris); stroke-width: 1.2; stroke-linejoin: round; }
+.mapa-otro { fill: var(--marca-arena-clara); stroke-width: .9; stroke-dasharray: 3 3; }
+.mapa-centro { fill: var(--marca-gris); stroke: var(--marca-negro); }
+.mapa-etq { font-family: var(--fuente-texto); font-size: 21px; font-weight: 600; fill: var(--marca-negro); text-anchor: middle; dominant-baseline: middle; letter-spacing: .02em; }
+.mapa-etq.etq-chica { font-size: 17px; }
+.mapa-etq-centro { fill: var(--marca-arena-clara); }
+.mapa-etq-otro { font-size: 15px; font-weight: 400; fill: var(--marca-gris); }
+.mapa-leyenda { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9375rem; color: var(--color-texto-secundario); }
+.mapa-leyenda span { display: inline-flex; align-items: center; gap: 8px; }
+.mapa-clave { width: 18px; height: 12px; border-radius: 3px; background: var(--marca-arena); border: 1px solid var(--marca-gris); }
+.mapa-clave-otro { background: var(--marca-arena-clara); border-style: dashed; }
+@media (max-width: 559px) {
+  /* En celular el mapa se ve chico: letras más grandes y sin los nombres secundarios (la leyenda los explica) */
+  .mapa-zmg { padding: 12px; }
+  .mapa-etq { font-size: 34px; }
+  .mapa-etq.etq-chica { font-size: 20px; }
+  .mapa-etq-otro { display: none; }
+}
 
 /* Página interior */
 .pagina-simple { max-width: 860px; }
@@ -224,13 +254,7 @@ input, select, textarea, button { font: inherit; }
 @media (min-width: 768px) {
   body { padding-bottom: 0; }
   .barra-movil { display: none; }
-  .whatsapp-flotante {
-    position: fixed; right: 24px; bottom: 24px; z-index: 40;
-    display: flex; align-items: center; justify-content: center; width: 60px; height: 60px;
-    border-radius: 50%; background: var(--color-acento); color: var(--color-texto-sobre-acento);
-    box-shadow: 0 4px 16px var(--color-sombra); transition: background-color .15s;
-  }
-  .whatsapp-flotante:hover { background: var(--color-acento-hover); }
+  .whatsapp-flotante { right: 24px; bottom: 24px; width: 60px; height: 60px; }
   .encabezado-acciones { display: flex; margin-left: auto; }
   .foto { min-height: 320px; }
   .foto-alta { min-height: 460px; }

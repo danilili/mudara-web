@@ -58,11 +58,9 @@
   // Botones de WhatsApp: sin número se quedan en su ancla al formulario ---------
   if (cfg.whatsapp) {
     document.querySelectorAll("a[data-whatsapp]").forEach(function (a) {
-      a.href = urlWhatsApp(cfg.mensajeWhatsApp || "");
-      if (window.innerWidth >= 768) {
-        a.target = "_blank";
-        a.rel = "noopener";
-      }
+      a.href = urlWhatsApp(cfg.mensajeWhatsAppGeneral || "");
+      a.target = "_blank";
+      a.rel = "noopener";
     });
   }
 

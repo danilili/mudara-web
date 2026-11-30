@@ -11,7 +11,8 @@ window.MUDARA_CONFIG = {
   mostrarResenas: false,        // sin reseñas por ahora: la sección no aparece
   resenas: [],                  // [{ texto, nombre, colonia }] — solo reseñas reales
   urlResenasGoogle: "",         // enlace "Ver reseñas en Google"         [PENDIENTE]
-  mensajeWhatsApp: "Hola, ya llené el cotizador de Mudara.",
+  mensajeWhatsApp: "Hola, ya llené el cotizador de Mudara.",   // botón después de enviar el cotizador
+  mensajeWhatsAppGeneral: "Hola, quiero información sobre una mudanza.", // botón flotante
 
   // Dirección que recibe el formulario y lo manda al correo (webhook de n8n, ver README).
   formularioEndpoint: "https://reservalia.app.n8n.cloud/webhook/mudara-cotizacion",
