@@ -68,6 +68,10 @@ El servicio conectado es el workflow de n8n **Mudara - Formulario de cotización
 
 Cada commit en `main` se publica automáticamente en GitHub Pages.
 
+### Google Search Console
+
+El sitio está verificado en Google Search Console como `https://mudara.com.mx/` con el archivo `google0ac771478f76cbe2.html`. No lo borres: sin él se pierde la verificación. El sitemap (`sitemap.xml`) ya está enviado; si agregas una página, súmala ahí.
+
 ## Lista para lanzar
 
 - [x] Quitar `<meta name="robots" content="noindex, nofollow">` de `index.html`, `aviso-de-privacidad.html` y `terminos.html`
