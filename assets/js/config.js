@@ -2,7 +2,7 @@
 // Lo marcado [PENDIENTE] se confirma con Alex: nunca pongas datos inventados.
 window.MUDARA_CONFIG = {
   whatsapp: "3312999320",       // 10 dígitos, sin +52
-  correo: "",                   // ej: "contacto@mudara.com.mx"           [PENDIENTE]
+  correo: "alejandro.m@mudara.com.mx", // correo de contacto (dato de Alex)
   horario: "",                  // ej: "Lunes a sábado, 8:00 a 19:00"     [PENDIENTE]
   tiempoRespuesta: "",          // ej: "15 minutos"                       [PENDIENTE]
   anticipoPorcentaje: 20,       // número: anticipo para apartar la fecha (dato de Alex)
