@@ -14,6 +14,31 @@
     return "https://wa.me/52" + cfg.whatsapp + "?text=" + encodeURIComponent(mensaje);
   }
 
+  // Medición con Google Analytics 4 (solo si config.js trae ga4Id) ------------
+  var medir = function () {};
+  if (/^G-[A-Z0-9]+$/.test(cfg.ga4Id || "") && location.protocol === "https:") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", cfg.ga4Id);
+    var ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + cfg.ga4Id;
+    document.head.appendChild(ga);
+    medir = function (evento, datos) { window.gtag("event", evento, datos || {}); };
+  }
+
+  // Clics a WhatsApp, con el lugar desde donde se hicieron.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='https://wa.me/']");
+    if (!a) return;
+    var ubicacion = a.matches(".whatsapp-flotante") ? "boton_flotante"
+      : a.closest("[data-formulario-estado]") ? "formulario"
+      : a.closest("footer") ? "pie"
+      : "texto";
+    medir("clic_whatsapp", { ubicacion: ubicacion });
+  });
+
   // Datos de config en el HTML ------------------------------------------------
   var formatos = {
     mudanzasRealizadas: function (v) { return v + "+"; },
@@ -266,6 +291,33 @@
     estado.focus();
   }
 
+  // Medición del cotizador (solo nombres de campo, nunca lo que escribe la persona).
+  if ("IntersectionObserver" in window) {
+    var vigiaForm = new IntersectionObserver(function (entradas) {
+      if (entradas.some(function (e) { return e.isIntersecting; })) {
+        medir("vista_cotizador");
+        vigiaForm.disconnect();
+      }
+    }, { threshold: 0.25 });
+    vigiaForm.observe(form);
+  }
+  form.addEventListener("focusin", function () { medir("inicio_cotizador"); }, { once: true });
+  var camposMedidos = {};
+  form.addEventListener("change", function (e) {
+    var nombre = e.target && e.target.name;
+    if (!nombre || camposMedidos[nombre] || e.target.matches("[data-trampa]")) return;
+    camposMedidos[nombre] = true;
+    medir("campo_cotizador", { campo: nombre });
+  });
+  // El navegador bloquea el envío si falta algo: se reporta el primer campo con problema.
+  var validacionMedida = false;
+  form.addEventListener("invalid", function (e) {
+    if (validacionMedida) return;
+    validacionMedida = true;
+    medir("error_validacion", { campo: e.target.name || "desconocido" });
+    setTimeout(function () { validacionMedida = false; }, 0);
+  }, true);
+
   var enviando = false;
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -279,6 +331,7 @@
       return;
     }
 
+    medir("intento_envio");
     var campos = leerCampos();
     var datos = {};
     campos.forEach(function (c) { datos[c.etiqueta] = c.valor; });
@@ -289,6 +342,7 @@
     estado.hidden = true;
 
     enviarCotizacion(datos).then(function () {
+      medir("generate_lead", { formulario: "cotizador", tipo: (form.elements.tipo && form.elements.tipo.value) || "" });
       // WhatsApp se ofrece solo aquí, después de llenar el cotizador.
       var seguir = cfg.whatsapp ? {
         href: urlWhatsApp(cfg.mensajeWhatsApp || ""), texto: "Escribirnos por WhatsApp",
@@ -297,6 +351,7 @@
       form.reset();
       mostrarEstado("Recibimos tus datos. Un ejecutivo de Mudara se comunicará contigo para darte una cotización más precisa.", seguir);
     }).catch(function (error) {
+      medir("error_envio", { motivo: (error && error.message) || "desconocido" });
       // Nunca perder al cliente: se ofrece WhatsApp con sus datos ya escritos.
       var enlace = cfg.whatsapp ? {
         href: urlWhatsApp(mensajeWhatsApp(campos)),

@@ -64,6 +64,25 @@ Para agregar o quitar un campo, edítalo en el HTML. Si lleva `data-mensaje`, se
 
 El servicio conectado es el workflow de n8n **Mudara - Formulario de cotización a correo**. Valida `Nombre`, `WhatsApp` (10 dígitos) y `Solicitud`, y manda el correo con Gmail a `alejandro.m@mudara.com.mx` (con copia a `emi@reservalia.mx`). El correo destino se cambia en el nodo "Enviar correo" del workflow, no en el sitio. Solo acepta envíos desde `https://mudara.com.mx`.
 
+## Medición (Google Analytics 4)
+
+Se activa al poner el ID de medición (`G-...`) en `ga4Id` de `config.js`. Vacío, no se carga nada. Solo mide en el sitio publicado (https), no en local.
+
+Además de visitas, páginas y origen del tráfico, el sitio manda estos eventos:
+
+| Evento | Cuándo |
+|---|---|
+| `vista_cotizador` | El cotizador apareció en pantalla |
+| `inicio_cotizador` | La persona toca el cotizador por primera vez |
+| `campo_cotizador` | Llenó un campo (`campo`: su nombre; una vez por campo, nunca el valor) |
+| `error_validacion` | Intentó enviar pero faltaba algo (`campo`: el primero con problema) |
+| `intento_envio` | Pasó la validación y se está enviando |
+| `generate_lead` | La cotización se envió bien (`tipo`: tipo de vivienda) |
+| `error_envio` | Falló el envío (`motivo`) |
+| `clic_whatsapp` | Clic a WhatsApp (`ubicacion`: `boton_flotante`, `formulario`, `pie` o `texto`) |
+
+En GA4, marca `generate_lead` y `clic_whatsapp` como **eventos clave** (Administrar → Eventos) para verlos como conversiones, y registra `campo` y `ubicacion` como dimensiones personalizadas (Administrar → Definiciones personalizadas) para poder verlos en los informes. En el flujo de datos, desactiva "Interacciones con formularios" de la medición mejorada para no duplicar eventos. GA4 usa cookies: el aviso de privacidad debe mencionarlo.
+
 ## Publicación
 
 Cada commit en `main` se publica automáticamente en GitHub Pages.

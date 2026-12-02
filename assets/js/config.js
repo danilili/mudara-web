@@ -17,6 +17,9 @@ window.MUDARA_CONFIG = {
   // Dirección que recibe el formulario y lo manda al correo (webhook de n8n, ver README).
   formularioEndpoint: "https://reservalia.app.n8n.cloud/webhook/mudara-cotizacion",
 
+  // ID de medición de Google Analytics 4 (empieza con "G-"). Vacío: no se mide nada.
+  ga4Id: "G-ZY5CPJJ12L",
+
   // Dirección final del sitio.
   urlSitio: "https://mudara.com.mx",
 
