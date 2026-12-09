@@ -15,7 +15,7 @@ window.MUDARA_CONFIG = {
   mensajeWhatsAppGeneral: "Hola, quiero información sobre una mudanza.", // botón flotante
 
   // Dirección que recibe el formulario y lo manda al correo (webhook de n8n, ver README).
-  formularioEndpoint: "https://reservalia.app.n8n.cloud/webhook/mudara-cotizacion",
+  formularioEndpoint: "https://n8n.reservalia.mx/webhook/mudara-cotizacion",
 
   // ID de medición de Google Analytics 4 (empieza con "G-"). Vacío: no se mide nada.
   ga4Id: "G-ZY5CPJJ12L",
