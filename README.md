@@ -80,8 +80,21 @@ Además de visitas, páginas y origen del tráfico, el sitio manda estos eventos
 | `generate_lead` | La cotización se envió bien (`tipo`: tipo de vivienda) |
 | `error_envio` | Falló el envío (`motivo`) |
 | `clic_whatsapp` | Clic a WhatsApp (`ubicacion`: `boton_flotante`, `formulario`, `pie` o `texto`) |
+| `whatsapp_directo` | Clic a WhatsApp fuera del formulario (`ubicacion`: `boton_flotante`, `pie` o `texto`). Se manda además de `clic_whatsapp` |
 
-En GA4, marca `generate_lead` y `clic_whatsapp` como **eventos clave** (Administrar → Eventos) para verlos como conversiones, y registra `campo` y `ubicacion` como dimensiones personalizadas (Administrar → Definiciones personalizadas) para poder verlos en los informes. En el flujo de datos, desactiva "Interacciones con formularios" de la medición mejorada para no duplicar eventos. GA4 usa cookies: el aviso de privacidad debe mencionarlo.
+En GA4, marca `generate_lead` y `whatsapp_directo` como **eventos clave** (Administrar → Eventos) para verlos como conversiones, y registra `campo` y `ubicacion` como dimensiones personalizadas (Administrar → Definiciones personalizadas) para poder verlos en los informes. En el flujo de datos, desactiva "Interacciones con formularios" de la medición mejorada para no duplicar eventos. GA4 usa cookies: el aviso de privacidad debe mencionarlo.
+
+No marques `clic_whatsapp` como evento clave: también cuenta el botón que aparece después de enviar el formulario, y la misma persona contaría dos veces.
+
+Ningún evento lleva nombre, teléfono, colonia ni otro dato que escriba la persona.
+
+### Origen de la visita
+
+Al entrar, el sitio lee de la dirección `gclid`, `gbraid`, `wbraid`, `utm_source`, `utm_medium`, `utm_campaign` y `utm_term`, y los guarda en la pestaña (sessionStorage) junto con `pagina_entrada` (la ruta de llegada, sin parámetros). El formulario los manda al servicio con esos mismos nombres; los que no tienen valor no se mandan.
+
+- Se conserva la primera entrada de la sesión. Se reemplaza todo si llega un `gclid`, `gbraid` o `wbraid` distinto, o si la primera entrada no traía parámetros y la nueva sí.
+- Si el navegador bloquea sessionStorage, el origen solo dura mientras la página esté abierta.
+- Si la visita llegó por un anuncio (`gclid`, `gbraid` o `wbraid`), el botón flotante de WhatsApp usa `mensajeWhatsAppAnuncio` de `config.js` en lugar de `mensajeWhatsAppGeneral`.
 
 ## Publicación
 

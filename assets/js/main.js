@@ -14,6 +14,53 @@
     return "https://wa.me/52" + cfg.whatsapp + "?text=" + encodeURIComponent(mensaje);
   }
 
+  // Origen de la visita (anuncio, campaña) -------------------------------------
+  // Se guarda en sessionStorage para que siga disponible al cambiar de página y se
+  // manda con el formulario. Regla: se conserva la primera entrada de la sesión;
+  // se reemplaza todo el conjunto solo si llega un gclid/gbraid/wbraid distinto, o
+  // si lo guardado no traía ningún parámetro y la nueva entrada sí trae.
+  // Si sessionStorage está bloqueado, el origen vive en memoria mientras dure la página.
+  var CAMPOS_ORIGEN = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term"];
+  var CLICS_ANUNCIO = ["gclid", "gbraid", "wbraid"];
+  var CLAVE_ORIGEN = "mudara_origen";
+
+  function leerOrigenGuardado() {
+    try {
+      var o = JSON.parse(window.sessionStorage.getItem(CLAVE_ORIGEN) || "null");
+      return o && typeof o === "object" ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function guardarOrigen(o) {
+    try { window.sessionStorage.setItem(CLAVE_ORIGEN, JSON.stringify(o)); } catch (e) { /* sin sessionStorage */ }
+  }
+
+  function tieneParametros(o) {
+    return CAMPOS_ORIGEN.some(function (k) { return !!o[k]; });
+  }
+
+  var origen = (function () {
+    var nuevo = {};
+    try {
+      var params = new URLSearchParams(location.search);
+      CAMPOS_ORIGEN.forEach(function (k) {
+        var v = (params.get(k) || "").trim().slice(0, 300);
+        if (v) nuevo[k] = v;
+      });
+    } catch (e) { /* URL sin parámetros legibles */ }
+    nuevo.pagina_entrada = location.pathname;
+
+    var guardado = leerOrigenGuardado();
+    var clicNuevo = CLICS_ANUNCIO.some(function (k) { return nuevo[k] && nuevo[k] !== (guardado && guardado[k]); });
+    if (!guardado || clicNuevo || (!tieneParametros(guardado) && tieneParametros(nuevo))) {
+      guardarOrigen(nuevo);
+      return nuevo;
+    }
+    return guardado;
+  })();
+
+  var vieneDeAnuncio = CLICS_ANUNCIO.some(function (k) { return !!origen[k]; });
+
   // Medición con Google Analytics 4 (solo si config.js trae ga4Id) ------------
   var medir = function () {};
   if (/^G-[A-Z0-9]+$/.test(cfg.ga4Id || "") && location.protocol === "https:") {
@@ -37,6 +84,8 @@
       : a.closest("footer") ? "pie"
       : "texto";
     medir("clic_whatsapp", { ubicacion: ubicacion });
+    // Fuera del formulario: contacto directo, sin cotizar antes (no duplica generate_lead).
+    if (ubicacion !== "formulario") medir("whatsapp_directo", { ubicacion: ubicacion });
   });
 
   // Datos de config en el HTML ------------------------------------------------
@@ -81,9 +130,11 @@
   }
 
   // Botones de WhatsApp: sin número se quedan en su ancla al formulario ---------
+  // Si la visita llegó por un anuncio, el mensaje lo dice para que Alex reconozca el origen.
   if (cfg.whatsapp) {
+    var mensajeFlotante = (vieneDeAnuncio && cfg.mensajeWhatsAppAnuncio) || cfg.mensajeWhatsAppGeneral || "";
     document.querySelectorAll("a[data-whatsapp]").forEach(function (a) {
-      a.href = urlWhatsApp(cfg.mensajeWhatsAppGeneral || "");
+      a.href = urlWhatsApp(mensajeFlotante);
       a.target = "_blank";
       a.rel = "noopener";
     });
@@ -221,6 +272,10 @@
     var cuerpo = new URLSearchParams(datos);
     cuerpo.append("_subject", "Nueva solicitud de cotización · Mudara");
     cuerpo.append("_t", String(Math.round((Date.now() - abiertaEn) / 1000)));
+    // Origen de la visita: solo los campos con valor.
+    CAMPOS_ORIGEN.concat("pagina_entrada").forEach(function (k) {
+      if (typeof origen[k] === "string" && origen[k]) cuerpo.append(k, origen[k]);
+    });
     var control = new AbortController();
     var limite = setTimeout(function () { control.abort(); }, 15000);
     return fetch(cfg.formularioEndpoint, {
