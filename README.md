@@ -111,7 +111,7 @@ El sitio está verificado en Google Search Console como `https://mudara.com.mx/`
 ## Lista para lanzar
 
 - [x] Quitar `<meta name="robots" content="noindex, nofollow">` de `index.html`, `aviso-de-privacidad.html` y `terminos.html`
-- [x] Poner `modoRevision: false` y llenar `config.js`, incluido `urlSitio` (faltan horario, tiempo de respuesta y ciudades: mientras estén vacíos no se muestran)
+- [x] Poner `modoRevision: false` y llenar `config.js`, incluido `urlSitio` (faltan tiempo de respuesta y ciudades: mientras estén vacíos no se muestran)
 - [x] Conectar `formularioEndpoint` y probar que llegue el correo
 - [x] Reemplazar todo lo que tenga `class="pendiente"` en los HTML (en términos se quitaron los temas sin definir: cancelación, seguro, plazo de daños, razón social)
 - [ ] Publicar el texto del aviso de privacidad, mencionando el servicio que procesa el formulario

@@ -2,7 +2,7 @@
 window.MUDARA_CONFIG = {
   whatsapp: "3312999320",       // 10 dígitos, sin +52
   correo: "alejandro.m@mudara.com.mx", // correo de contacto
-  horario: "",                  // ej: "Lunes a sábado, 8:00 a 19:00"
+  horario: "Lunes a domingo, 8:00 a 20:00", // se muestra en la sección Cotiza tu mudanza
   tiempoRespuesta: "",          // ej: "15 minutos"
   anticipoPorcentaje: 20,       // número: anticipo para apartar la fecha
   mudanzasRealizadas: null,     // con un número, ej: 500, aparece "500+"; con null se oculta
