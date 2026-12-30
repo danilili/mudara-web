@@ -114,7 +114,7 @@ El sitio está verificado en Google Search Console como `https://mudara.com.mx/`
 - [x] Poner `modoRevision: false` y llenar `config.js`, incluido `urlSitio` (faltan tiempo de respuesta y ciudades: mientras estén vacíos no se muestran)
 - [x] Conectar `formularioEndpoint` y probar que llegue el correo
 - [x] Reemplazar todo lo que tenga `class="pendiente"` en los HTML (en términos se quitaron los temas sin definir: cancelación, seguro, plazo de daños, razón social)
-- [ ] Publicar el texto del aviso de privacidad, mencionando el servicio que procesa el formulario
+- [x] Publicar el texto del aviso de privacidad, mencionando el servicio que procesa el formulario
 - [x] Crear el archivo `CNAME` con el dominio y configurar el DNS (hecho: el sitio vive en https://mudara.com.mx)
 - [x] Llenar `sitemap.xml` y agregar `Sitemap:` en `robots.txt`
 - [x] Cambiar las URL de `og:image` y `twitter:image` en `index.html` al dominio final
