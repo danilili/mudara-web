@@ -98,7 +98,7 @@ Al entrar, el sitio lee de la dirección `gclid`, `gbraid`, `wbraid`, `utm_sourc
 
 - Se conserva la primera entrada de la sesión. Se reemplaza todo si llega un `gclid`, `gbraid` o `wbraid` distinto, o si la primera entrada no traía parámetros y la nueva sí.
 - Si el navegador bloquea sessionStorage, el origen solo dura mientras la página esté abierta.
-- Si la visita llegó por un anuncio (`gclid`, `gbraid` o `wbraid`), el botón flotante, el de WhatsApp de la barra de celular y el botón "Cotizar por WhatsApp" de la portada usan `mensajeWhatsAppAnuncio` de `config.js` en lugar de `mensajeWhatsAppGeneral`. Hoy ese mensaje deja huecos para que la persona escriba tipo de vivienda, colonias y fecha.
+- Si la visita llegó por un anuncio (`gclid`, `gbraid` o `wbraid`), el botón flotante, el de WhatsApp de la barra de celular y el botón "Cotizar por WhatsApp" de la portada usan `mensajeWhatsAppAnuncio` de `config.js` en lugar de `mensajeWhatsAppGeneral`. Hoy ese mensaje es: "Hola, vi su anuncio y quiero cotizar una mudanza."
 
 ## Publicación
 
