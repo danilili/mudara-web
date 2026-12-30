@@ -80,6 +80,7 @@
     var a = e.target.closest && e.target.closest("a[href^='https://wa.me/']");
     if (!a) return;
     var ubicacion = a.matches(".whatsapp-flotante") ? "boton_flotante"
+      : a.closest(".barra-movil") ? "barra_movil"
       : a.closest(".portada") ? "portada"
       : a.closest("[data-formulario-estado]") ? "formulario"
       : a.closest("footer") ? "pie"
