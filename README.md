@@ -58,7 +58,11 @@ Son dos salidas independientes:
   - Envía `application/x-www-form-urlencoded`, con las etiquetas de `data-mensaje` como nombres de campo, más `_subject`.
   - Una respuesta 2xx cuenta como éxito. El servicio debe permitir CORS desde el dominio del sitio.
   - Si falla o está vacío, se ofrece WhatsApp con los datos ya escritos, o el correo si no hay número.
-- **Botones de WhatsApp.** Abren `wa.me` con `mensajeWhatsApp`. Sin número, llevan a `#cotizar`.
+- **Botones de WhatsApp.** El flotante y el de la portada (los que llevan `data-whatsapp`) abren `wa.me` con `mensajeWhatsAppGeneral`, o con `mensajeWhatsAppAnuncio` si la visita llegó por un anuncio. El que aparece después de enviar el formulario usa `mensajeWhatsApp`. Sin número, llevan a `#cotizar`.
+
+### Precio "Desde" de la portada
+
+La cifra se calcula sola desde `tarifas` de `config.js`: (`precioCamioneta` + `gasolinaPorCamioneta`) × `factorLunesAJueves`, redondeada a pesos. Con las tarifas actuales da $3,995. Si cambian las tarifas, cambia también la portada; revisa entonces que los anuncios que citan el precio sigan coincidiendo. En `index.html` queda $3,995 como respaldo por si falla el JavaScript: actualízalo a mano si cambian las tarifas.
 
 Para agregar o quitar un campo, edítalo en el HTML. Si lleva `data-mensaje`, se envía solo.
 
@@ -79,8 +83,8 @@ Además de visitas, páginas y origen del tráfico, el sitio manda estos eventos
 | `intento_envio` | Pasó la validación y se está enviando |
 | `generate_lead` | La cotización se envió bien (`tipo`: tipo de vivienda) |
 | `error_envio` | Falló el envío (`motivo`) |
-| `clic_whatsapp` | Clic a WhatsApp (`ubicacion`: `boton_flotante`, `formulario`, `pie` o `texto`) |
-| `whatsapp_directo` | Clic a WhatsApp fuera del formulario (`ubicacion`: `boton_flotante`, `pie` o `texto`). Se manda además de `clic_whatsapp` |
+| `clic_whatsapp` | Clic a WhatsApp (`ubicacion`: `boton_flotante`, `portada`, `formulario`, `pie` o `texto`) |
+| `whatsapp_directo` | Clic a WhatsApp fuera del formulario (`ubicacion`: `boton_flotante`, `portada`, `pie` o `texto`). Se manda además de `clic_whatsapp` |
 
 En GA4, marca `generate_lead` y `whatsapp_directo` como **eventos clave** (Administrar → Eventos) para verlos como conversiones, y registra `campo` y `ubicacion` como dimensiones personalizadas (Administrar → Definiciones personalizadas) para poder verlos en los informes. En el flujo de datos, desactiva "Interacciones con formularios" de la medición mejorada para no duplicar eventos. GA4 usa cookies: el aviso de privacidad debe mencionarlo.
 
@@ -94,7 +98,7 @@ Al entrar, el sitio lee de la dirección `gclid`, `gbraid`, `wbraid`, `utm_sourc
 
 - Se conserva la primera entrada de la sesión. Se reemplaza todo si llega un `gclid`, `gbraid` o `wbraid` distinto, o si la primera entrada no traía parámetros y la nueva sí.
 - Si el navegador bloquea sessionStorage, el origen solo dura mientras la página esté abierta.
-- Si la visita llegó por un anuncio (`gclid`, `gbraid` o `wbraid`), el botón flotante de WhatsApp usa `mensajeWhatsAppAnuncio` de `config.js` en lugar de `mensajeWhatsAppGeneral`.
+- Si la visita llegó por un anuncio (`gclid`, `gbraid` o `wbraid`), el botón flotante y el botón "Cotizar por WhatsApp" de la portada usan `mensajeWhatsAppAnuncio` de `config.js` en lugar de `mensajeWhatsAppGeneral`. Hoy ese mensaje deja huecos para que la persona escriba tipo de vivienda, colonias y fecha.
 
 ## Publicación
 

@@ -100,6 +100,8 @@ input, select, textarea, button { font: inherit; }
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
 .acciones .boton { flex: 1 1 200px; }
 .microcopy { font-size: .875rem; color: var(--color-texto-secundario); }
+.precio-desde { display: flex; flex-direction: column; gap: 2px; margin: 0; font-size: .9375rem; color: var(--color-texto-secundario); }
+.precio-desde strong { font-size: 1.25rem; color: var(--color-texto); }
 
 /* Fotos pendientes */
 .foto {
@@ -458,6 +460,7 @@ h1 { max-width: 12ch; }
 .anima .portada-texto > :nth-child(4) { animation-delay: .24s; }
 .anima .portada-texto > :nth-child(5) { animation-delay: .32s; }
 .anima .portada-texto > :nth-child(6) { animation-delay: .4s; }
+.anima .portada-texto > :nth-child(7) { animation-delay: .48s; }
 .anima .portada .foto { animation: entra-foto 1s var(--curva) .15s both; }
 .anima .arte { animation: flota 3.6s ease-in-out infinite alternate; }
 

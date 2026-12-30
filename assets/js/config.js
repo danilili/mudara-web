@@ -12,7 +12,7 @@ window.MUDARA_CONFIG = {
   urlResenasGoogle: "",         // enlace "Ver reseñas en Google"
   mensajeWhatsApp: "Hola, ya llené el cotizador de Mudara.",   // botón después de enviar el cotizador
   mensajeWhatsAppGeneral: "Hola, quiero información sobre una mudanza.", // botón flotante
-  mensajeWhatsAppAnuncio: "Hola, vi su anuncio y quiero información sobre una mudanza.", // botón flotante si la visita llegó por un anuncio de Google
+  mensajeWhatsAppAnuncio: "Hola, vi su anuncio y quiero cotizar una mudanza. Tipo de vivienda: ___. De (colonia): ___. A (colonia): ___. Fecha: ___.", // botones de WhatsApp (flotante y portada) si la visita llegó por un anuncio de Google
 
   // Dirección que recibe el formulario.
   formularioEndpoint: "https://n8n.reservalia.mx/webhook/mudara-cotizacion",

@@ -80,6 +80,7 @@
     var a = e.target.closest && e.target.closest("a[href^='https://wa.me/']");
     if (!a) return;
     var ubicacion = a.matches(".whatsapp-flotante") ? "boton_flotante"
+      : a.closest(".portada") ? "portada"
       : a.closest("[data-formulario-estado]") ? "formulario"
       : a.closest("footer") ? "pie"
       : "texto";
@@ -112,6 +113,16 @@
     // Enlace de contacto general: abre el chat sin mensaje prellenado.
     if (el.tagName === "A" && clave === "whatsapp") el.href = "https://wa.me/52" + valor;
   });
+
+  // Precio "Desde" de la portada --------------------------------------------------
+  // 1 camioneta + gasolina, de lunes a jueves. Si faltan tarifas se queda la cifra del HTML.
+  var tarifas = cfg.tarifas || {};
+  var precioDesde = (Number(tarifas.precioCamioneta) + Number(tarifas.gasolinaPorCamioneta)) * Number(tarifas.factorLunesAJueves);
+  if (isFinite(precioDesde) && precioDesde > 0) {
+    document.querySelectorAll("[data-precio-desde]").forEach(function (el) {
+      el.textContent = "$" + Math.round(precioDesde).toLocaleString("es-MX");
+    });
+  }
 
   // Ciudades frecuentes --------------------------------------------------------
   var ciudades = document.querySelector("[data-ciudades]");
